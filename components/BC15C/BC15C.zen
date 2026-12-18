@@ -1,0 +1,94 @@
+"""
+Fanstel BC15C nRF54L15 Bluetooth LE module with integrated chip antenna.
+
+Pin map: BC15C datasheet v1.05, "BC15C Pin Functions". Pads: Fanstel BC15C-V6-LIB.lbr.
+The 32 MHz and 32.768 kHz crystals, DC-DC inductors and VDD decoupling are inside;
+P1.00/P1.01 (XL1/XL2) are not brought out. P1.02/P1.03 are NFC pins (GPIO only with NFC
+disabled in UICR).
+"""
+
+load("@stdlib/checks.zen", "voltage_within")
+
+# Datasheet v1.05: VDD 1.8 V to 3.6 V.
+VDD = io(Power, checks=voltage_within("1.8V to 3.6V"))
+GND = io(Ground)
+
+NRESET = io(NotConnected(), optional=True)
+SWDIO = io(NotConnected(), optional=True)
+SWDCLK = io(NotConnected(), optional=True)
+
+P0_00 = io(NotConnected(), optional=True)
+P0_01 = io(NotConnected(), optional=True)
+P0_02 = io(NotConnected(), optional=True)
+P0_03 = io(NotConnected(), optional=True)
+P0_04 = io(NotConnected(), optional=True)
+
+P1_02 = io(NotConnected(), optional=True)
+P1_03 = io(NotConnected(), optional=True)
+P1_04 = io(NotConnected(), optional=True)
+P1_05 = io(NotConnected(), optional=True)
+P1_06 = io(NotConnected(), optional=True)
+P1_07 = io(NotConnected(), optional=True)
+P1_08 = io(NotConnected(), optional=True)
+P1_09 = io(NotConnected(), optional=True)
+P1_10 = io(NotConnected(), optional=True)
+P1_11 = io(NotConnected(), optional=True)
+P1_12 = io(NotConnected(), optional=True)
+P1_13 = io(NotConnected(), optional=True)
+P1_14 = io(NotConnected(), optional=True)
+P1_15 = io(NotConnected(), optional=True)
+
+P2_00 = io(NotConnected(), optional=True)
+P2_01 = io(NotConnected(), optional=True)
+P2_02 = io(NotConnected(), optional=True)
+P2_03 = io(NotConnected(), optional=True)
+P2_04 = io(NotConnected(), optional=True)
+P2_05 = io(NotConnected(), optional=True)
+P2_06 = io(NotConnected(), optional=True)
+P2_07 = io(NotConnected(), optional=True)
+P2_08 = io(NotConnected(), optional=True)
+P2_09 = io(NotConnected(), optional=True)
+P2_10 = io(NotConnected(), optional=True)
+
+Component(
+    name="BC15C",
+    symbol=Symbol(library="./BC15C.kicad_sym"),
+    footprint=File("./BC15C.kicad_mod"),
+    pins={
+        "VDD": VDD,
+        "GND": GND,
+        "nRESET": NRESET,
+        "SWDIO": SWDIO,
+        "SWDCLK": SWDCLK,
+        "P0.00": P0_00,
+        "P0.01": P0_01,
+        "P0.02": P0_02,
+        "P0.03": P0_03,
+        "P0.04": P0_04,
+        "P1.02": P1_02,
+        "P1.03": P1_03,
+        "P1.04": P1_04,
+        "P1.05": P1_05,
+        "P1.06": P1_06,
+        "P1.07": P1_07,
+        "P1.08": P1_08,
+        "P1.09": P1_09,
+        "P1.10": P1_10,
+        "P1.11": P1_11,
+        "P1.12": P1_12,
+        "P1.13": P1_13,
+        "P1.14": P1_14,
+        "P1.15": P1_15,
+        "P2.00": P2_00,
+        "P2.01": P2_01,
+        "P2.02": P2_02,
+        "P2.03": P2_03,
+        "P2.04": P2_04,
+        "P2.05": P2_05,
+        "P2.06": P2_06,
+        "P2.07": P2_07,
+        "P2.08": P2_08,
+        "P2.09": P2_09,
+        "P2.10": P2_10,
+    },
+)

@@ -1,0 +1,35 @@
+"""
+ST LSM6DSV16X 6-axis IMU (LGA-14, 2.5 x 3.0 mm), wired for 4-wire SPI (mode 1).
+
+Datasheet DS13510, Table 2: SDx and SCx go to Vdd_IO or GND when the analog hub and
+Qvar are unused; OCS_Aux and SDO_Aux are left unconnected (symbol marks them no-connect).
+"""
+
+load("@stdlib/checks.zen", "voltage_within")
+load("@stdlib/interfaces.zen", "Spi")
+
+VDD = io(Power, checks=voltage_within("1.71V to 3.6V"))
+VDDIO = io(Power, checks=voltage_within("1.08V to 3.6V"))
+GND = io(Ground)
+SPI = io(Spi)
+INT1 = io(Net)
+INT2 = io(Net, optional=True)
+
+Component(
+    name="LSM6DSV16X",
+    symbol=Symbol(library="./LSM6DSV16X.kicad_sym"),
+    footprint=File("./LGA-14_3x2.5mm_P0.5mm.kicad_mod"),
+    pins={
+        "VDD": VDD,
+        "VDDIO": VDDIO,
+        "GND": GND,
+        "CS": SPI.CS,
+        "SCL": SPI.CLK,
+        "SDA": SPI.MOSI,
+        "SDO/SA0": SPI.MISO,
+        "INT1": INT1,
+        "INT2": INT2,
+        "SDx/Qvar1": GND,
+        "SCx/Qvar2": GND,
+    },
+)

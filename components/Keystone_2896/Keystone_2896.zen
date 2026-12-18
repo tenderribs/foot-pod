@@ -1,0 +1,17 @@
+"""
+Keystone 2896 SMT locking coin cell retainer for CR1632, hand-soldered on the bottom side.
+
+The metal clip (both solder tabs) is the + contact; the - contact is a bare pad on the
+board under the cell, on the tab centreline. Footprint per Keystone drawing 2896 rev B
+(Keystone_2896_drawing.pdf).
+"""
+
+POS = io(Net)
+NEG = io(Net)
+
+Component(
+    name="Keystone_2896",
+    symbol=Symbol(library="./Keystone_2896.kicad_sym"),
+    footprint=File("./Keystone_2896.kicad_mod"),
+    pins={"+": POS, "-": NEG},
+)

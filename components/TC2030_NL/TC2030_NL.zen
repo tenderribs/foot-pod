@@ -1,0 +1,27 @@
+"""
+Tag-Connect TC2030-NL (no legs) pad pattern for SWD, TC2030-CTX pinout:
+1 VTref, 2 SWDIO, 3 nRESET, 4 SWCLK, 5 GND, 6 SWO. Pads only, nothing is assembled.
+"""
+
+load("@stdlib/interfaces.zen", "Swd")
+
+VTREF = io(Power)
+GND = io(Ground)
+SWD = io(Swd)
+NRESET = io(Net)
+SWO = io(NotConnected(), optional=True)
+
+Component(
+    name="TC2030_NL",
+    symbol=Symbol(library="@stdlib/kicad-symbols/Connector_Generic.kicad_symdir/Conn_02x03_Odd_Even.kicad_sym"),
+    footprint=File("./TC2030-IDC-NL.kicad_mod"),
+    pins={
+        "Pin_1": VTREF,
+        "Pin_2": SWD.SWDIO,
+        "Pin_3": NRESET,
+        "Pin_4": SWD.SWCLK,
+        "Pin_5": GND,
+        "Pin_6": SWO,
+    },
+    properties={"skip_bom": True},
+)
