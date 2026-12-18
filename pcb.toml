@@ -1,0 +1,12 @@
+[workspace]
+repository = "github.com/tenderribs/foot-pod"
+pcb-version = "0.4"
+vendor = ["code.diode.computer/**"]
+
+[board]
+name = "foot_pod"
+path = "foot_pod.zen"
+description = "Replace with concise board description."
+
+[access]
+allow = ["*"]

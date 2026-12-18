@@ -1,0 +1,10 @@
+"""
+foot_pod
+"""
+
+Board(
+    name="foot_pod",
+    path="eda",
+    layers=4,
+    schematic=True,
+)

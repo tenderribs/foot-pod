@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "zener-language": {
+      "commit": "a08280f8395c2ec1bbe4870d0db6831bee646b8a",
+      "computedHash": "7c8c4fdc36ce45d78f461abda7720ba2eb1faf6372c19bb5b00907235b813e16",
+      "skillPath": "skills/zener-language/SKILL.md",
+      "source": "diodeinc/pcb",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
