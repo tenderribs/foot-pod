@@ -1,0 +1,23 @@
+"""
+Four bare 1.5 mm pads in a row (2.54 mm pitch) for SWD: 1 GND, 2 VTref, 3 SWCLK, 4 SWDIO.
+Solder wires or press a 1x4 pogo probe against them. Pads only, nothing is assembled.
+"""
+
+load("@stdlib/interfaces.zen", "Swd")
+
+VTREF = io(Power)
+GND = io(Ground)
+SWD = io(Swd)
+
+Component(
+    name="SWD_Pads",
+    symbol=Symbol(library="@stdlib/kicad-symbols/Connector_Generic.kicad_symdir/Conn_01x04.kicad_sym"),
+    footprint=File("./SWD_Pads_1x04_P2.54mm.kicad_mod"),
+    pins={
+        "Pin_1": GND,
+        "Pin_2": VTREF,
+        "Pin_3": SWD.SWCLK,
+        "Pin_4": SWD.SWDIO,
+    },
+    properties={"skip_bom": True},
+)

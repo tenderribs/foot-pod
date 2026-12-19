@@ -18,7 +18,7 @@ The board is a cut-down version of the Seeed XIAO nRF54L15 Sense (schematic: htt
 
 ### Interfaces
 - Wireless: Bluetooth LE through the module's integrated chip antenna.
-- Programming and debug: SWD test pads for VDD, GND, SWDIO, SWDCLK and nRESET, laid out as a Tag-Connect TC2030-NL footprint. First flash with a CMSIS-DAP probe and pyOCD; later updates over BLE via MCUboot.
+- Programming and debug: four bare SWD test pads in a row (GND, VDD, SWDCLK, SWDIO; 1.5 mm round, 2.54 mm pitch) for soldered wires or a pogo probe. No alignment holes, so the pads can sit away from the board corners. nRESET is not brought out: the probe resets the chip over SWD. First flash with a CMSIS-DAP probe and pyOCD; later updates over BLE via MCUboot.
 - IMU to MCU: SPI (4-wire), plus IMU INT1 to a GPIO capable of waking the SoC from System OFF. Route INT2 to a second GPIO.
 - One status LED with a series resistor sized for low current (about 1 mA or less).
 
@@ -56,4 +56,4 @@ Performance targets (firmware-dependent, listed for context): pace within 3% of 
 
 - How much range does the cell near the antenna cost in practice? Measure shoe-to-wrist link quality (RSSI and dropped notifications) during real runs at bring-up.
 - Will JLCPCB Economic assembly accept the LGA IMU and the globally sourced module, or does the order need Standard assembly? Confirm with a quote once the BOM exists.
-- GPIO assignment (done, in foot_pod.zen; all in the module's two pad rows nearest the IMU): SPI SCK P2.01 (C6), MOSI P2.02 (D6), MISO P2.04 (F5), CS P2.05 (A6); IMU INT1 P1.06 (B6), INT2 P1.05 (B5) (P1 so they can wake from System OFF); LED P1.15 (E5); SWDIO A3, SWDCLK A4, nRESET F3.
+- GPIO assignment (done, in foot_pod.zen; ordered to match the IMU's pins so SPI and interrupts route without crossings): SPI on SPIM20 or SPIM21: SCK P1.04 (C5, a clock pin), MOSI P1.07 (B4), MISO P1.06 (B6), CS P2.02 (D6, plain GPIO driven by firmware); IMU INT1 P1.05 (B5), INT2 P1.15 (E5) (P1 so they can wake from System OFF); LED P2.04 (F5); on the module's long sides: SWDIO A3, SWDCLK A4; nRESET F3 is not connected.

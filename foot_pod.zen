@@ -6,7 +6,7 @@ cell behind a P-MOSFET reverse-polarity switch. See spec.md.
 """
 
 load("@stdlib/board_config.zen", "BoardConfig")
-load("@stdlib/board.zen", "CopperLayer", "DielectricLayer", "Stackup")
+load("@stdlib/board.zen", "CopperLayer", "DesignRules", "DielectricLayer", "NetClass", "Stackup")
 load("@stdlib/interfaces.zen", "Spi", "Swd")
 load("@stdlib/units.zen", "Current", "Resistance", "Voltage")
 load("@stdlib/utils.zen", "e24")
@@ -19,7 +19,7 @@ BC15C = Module("./components/BC15C/BC15C.zen")
 LSM6DSV16X = Module("./components/LSM6DSV16X/LSM6DSV16X.zen")
 AO3401A = Module("./components/AO3401A/AO3401A.zen")
 Keystone2896 = Module("./components/Keystone_2896/Keystone_2896.zen")
-TC2030 = Module("./components/TC2030_NL/TC2030_NL.zen")
+SwdPads = Module("./components/SWD_Pads/SWD_Pads.zen")
 
 
 def led_series_resistor(v_supply: Voltage, v_forward: Voltage, i_led: Current) -> Resistance:
@@ -36,7 +36,6 @@ IMU_SPI = Spi("IMU")
 IMU_INT1 = Net()
 IMU_INT2 = Net()
 SWD = Swd()
-NRESET = Net()
 LED_DRV = Net()
 LED_A = Net()
 
@@ -76,24 +75,24 @@ Capacitor(
     P2=GND,
 )
 
-# Signals use pads in the module's bottom two rows (pad end, facing the IMU) so they escape
-# away from the antenna end.
+# IMU signals are ordered to match the IMU's pin order, so SPI and interrupts route on the top
+# layer without crossings or vias.
 BC15C(
     name="MODULE",
     VDD=VBAT,
     GND=GND,
-    NRESET=NRESET,
     SWDIO=SWD.SWDIO,
     SWDCLK=SWD.SWCLK,
-    # SPI on the dedicated SPIM00/SPIM20 pins of port P2 (SCK must be a clock pin: P2.01).
-    P2_01=IMU_SPI.CLK,
-    P2_02=IMU_SPI.MOSI,
-    P2_04=IMU_SPI.MISO,
-    P2_05=IMU_SPI.CS,
+    # SPIM20/21 can use any P1 pins, but SCK must be a clock pin (P1.04). CS is a plain GPIO
+    # driven by firmware, so it can sit on P2.
+    P1_04=IMU_SPI.CLK,
+    P1_07=IMU_SPI.MOSI,
+    P1_06=IMU_SPI.MISO,
+    P2_02=IMU_SPI.CS,
     # IMU interrupts on P1: P2 has no SENSE/DETECT, so only P0/P1 can wake from System OFF.
-    P1_06=IMU_INT1,
-    P1_05=IMU_INT2,
-    P1_15=LED_DRV,
+    P1_05=IMU_INT1,
+    P1_15=IMU_INT2,
+    P2_04=LED_DRV,
 )
 
 LSM6DSV16X(
@@ -148,14 +147,30 @@ Led(
     K=GND,
 )
 
-# SWD programming pads (TC2030-NL footprint). nRESET has a 13k internal pull-up in the module.
-TC2030(name="SWD_PADS", VTREF=VBAT, GND=GND, SWD=SWD, NRESET=NRESET)
+# Bare SWD pads for the first flash. nRESET is left open: it has a 13k pull-up in the module, and
+# the probe can reset the chip over SWD.
+SwdPads(name="SWD_PADS", VTREF=VBAT, GND=GND, SWD=SWD)
 
 Board(
     name="foot_pod",
     path="eda",
     layers=2,
     config=BoardConfig(
+        # Default class tightened from the stdlib's 0.16 mm so the LSM6DSV16X's 0.15 mm pad gaps
+        # pass; 0.127 mm (5 mil) and 0.3 mm via drills are within JLCPCB 2-layer standard rules.
+        design_rules=DesignRules(
+            netclasses=[
+                NetClass(
+                    name="Default",
+                    clearance=0.127,
+                    track_width=0.2,
+                    via_diameter=0.6,
+                    via_drill=0.3,
+                    diff_pair_width=0.2,
+                    diff_pair_gap=0.2,
+                ),
+            ],
+        ),
         stackup=Stackup(
             thickness=0.8,
             layers=[

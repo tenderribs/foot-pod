@@ -7,5 +7,5 @@
   (lib (name "tenderribs_foot-pod_components_BC15C") (type "KiCad") (uri "${KIPRJMOD}/../components/BC15C") (options "") (descr ""))
   (lib (name "tenderribs_foot-pod_components_Keystone_2896") (type "KiCad") (uri "${KIPRJMOD}/../components/Keystone_2896") (options "") (descr ""))
   (lib (name "tenderribs_foot-pod_components_LSM6DSV16X") (type "KiCad") (uri "${KIPRJMOD}/../components/LSM6DSV16X") (options "") (descr ""))
-  (lib (name "tenderribs_foot-pod_components_TC2030_NL") (type "KiCad") (uri "${KIPRJMOD}/../components/TC2030_NL") (options "") (descr ""))
+  (lib (name "tenderribs_foot-pod_components_SWD_Pads") (type "KiCad") (uri "${KIPRJMOD}/../components/SWD_Pads") (options "") (descr ""))
 )
