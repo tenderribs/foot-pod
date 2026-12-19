@@ -130,7 +130,7 @@
 			(subtractmaskfromsilk no)
 			(outputformat 1)
 			(mirror no)
-			(drillshape 1)
+			(drillshape 0)
 			(scaleselection 1)
 			(outputdirectory "")
 		)
@@ -3120,6 +3120,7 @@
 		)
 	)
 	(footprint "tenderribs_foot-pod_components_Keystone_2896:Keystone_2896"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "0a531583-b348-5da6-912a-93e0ee682598")
 		(at 112.5 109)
